@@ -23,6 +23,7 @@ import com.github.paicoding.forum.service.article.repository.entity.ColumnArticl
 import com.github.paicoding.forum.service.article.service.ArticlePayService;
 import com.github.paicoding.forum.service.article.service.ArticleReadService;
 import com.github.paicoding.forum.service.article.service.ColumnService;
+import com.github.paicoding.forum.service.article.service.StarProjectService;
 import com.github.paicoding.forum.service.comment.service.CommentReadService;
 import com.github.paicoding.forum.service.sidebar.service.SidebarService;
 import com.github.paicoding.forum.service.user.service.UserFootService;
@@ -77,6 +78,8 @@ public class ColumnViewController {
     private GlobalViewConfig globalViewConfig;
     @Autowired
     private ArticlePayService articlePayService;
+    @Autowired
+    private StarProjectService starProjectService;
     @Autowired
     private UserFootService userFootService;
     @Autowired
@@ -404,6 +407,9 @@ public class ColumnViewController {
 
         // 教程类型
         updateReadType(other, column, columnArticle, articleDTO, ColumnArticleReadEnum.valueOf(columnArticle.getReadType()));
+        if (Objects.equals(other.getReadType(), ColumnTypeEnum.STAR_READ.getType()) && !isStarMember()) {
+            model.addAttribute("starProjects", starProjectService.projects());
+        }
 
 
         // 把是文章翻页的参数封装到这里
@@ -556,6 +562,11 @@ public class ColumnViewController {
         // fix 关于 cover 封面，文章详情的前端已经不显示了，这里直接删除
     }
 
+    private boolean isStarMember() {
+        ReqInfoContext.ReqInfo req = ReqInfoContext.getReqInfo();
+        return req != null && req.getUser() != null && req.getUser().getStarStatus() == UserAIStatEnum.FORMAL;
+    }
+
     /**
      * 文章内容隐藏
      *
@@ -566,7 +577,7 @@ public class ColumnViewController {
     private String trimContent(int readType, String content, Integer previewPercent) {
         if (readType == ColumnTypeEnum.STAR_READ.getType()) {
             // 判断登录用户是否绑定了星球，如果是，则直接阅读完整的专栏内容
-            if (ReqInfoContext.getReqInfo().getUser() != null && ReqInfoContext.getReqInfo().getUser().getStarStatus() == UserAIStatEnum.FORMAL) {
+            if (isStarMember()) {
                 return content;
             }
 

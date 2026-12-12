@@ -6,10 +6,16 @@ import com.github.paicoding.forum.web.front.login.zsxq.vo.ZsxqLoginVo;
 import lombok.extern.slf4j.Slf4j;
 import org.bouncycastle.jcajce.provider.digest.SHA1;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataAccessException;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Component;
 
+import java.net.URI;
+import java.time.Duration;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.UUID;
+import java.util.regex.Pattern;
 
 /**
  * 知识星球登录相关类
@@ -22,8 +28,57 @@ import java.util.TreeMap;
 public class ZsxqHelper {
     public static final String EXTRA_TAG_USER_TRANSFER = "zsxqUserTransfer";
 
+    private static final String RETURN_KEY = "pai_zsxq_login_return:";
+    private static final Pattern ARTICLE_PATH = Pattern.compile(
+            "/(?:[a-z0-9][a-z0-9-]*|article/detail/[0-9]+|column/[a-z0-9-]+/[a-z0-9-]+)");
+
     @Autowired
     private ZsxqProperties zsxqProperties;
+    @Autowired
+    private RedisTemplate<String, String> redisTemplate;
+
+    // extra 参与星球签名。每次授权单独保存站内阅读地址，避免多标签页串页或向第三方传递查询参数。
+    public String buildArticleLoginUrl(String returnTo) {
+        if (isArticleUrl(returnTo)) {
+            String state = UUID.randomUUID().toString().replace("-", "");
+            try {
+                redisTemplate.opsForValue().set(RETURN_KEY + state, returnTo, Duration.ofMinutes(10));
+                return buildZsxqLoginUrl(state);
+            } catch (DataAccessException e) {
+                log.warn("无法保存星球登录返回地址，使用默认跳转", e);
+            }
+        }
+        return buildZsxqLoginUrl("login");
+    }
+
+    /** 仅在星球验签和登录或绑定成功后调用。旧的 login、绑定和账号迁移保留默认跳转。 */
+    public String loginDestination(String extra, String fallback) {
+        if (extra != null && extra.matches("[0-9a-f]{32}")) {
+            try {
+                String key = RETURN_KEY + extra;
+                String returnTo = redisTemplate.opsForValue().get(key);
+                redisTemplate.delete(key);
+                if (isArticleUrl(returnTo)) {
+                    return returnTo;
+                }
+            } catch (DataAccessException e) {
+                log.warn("无法读取星球登录返回地址，使用默认跳转", e);
+            }
+        }
+        return fallback;
+    }
+
+    private static boolean isArticleUrl(String url) {
+        if (url == null || url.length() > 2048 || !url.startsWith("/") || url.startsWith("//")) {
+            return false;
+        }
+        try {
+            String path = URI.create(url).getRawPath();
+            return ARTICLE_PATH.matcher(path).matches() && !"/login".equals(path) && !"/logout".equals(path);
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
+    }
 
     public String buildZsxqLoginUrl(String type) {
         StringBuilder builder = new StringBuilder();

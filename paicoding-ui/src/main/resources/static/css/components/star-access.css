@@ -1,0 +1,291 @@
+/* 同时用于独立文章和带双侧栏的教程，按实际正文宽度换行。 */
+.star-access {
+  container-type: inline-size;
+  margin: 24px auto;
+  max-width: 960px;
+  color: #252933;
+  border: 1px solid #f0ddc9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  text-align: left;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.star-access__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 178px;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 28px;
+  background: linear-gradient(108deg, #fff6eb, #fffaf4);
+}
+
+.star-access__title,
+.star-access__actions,
+.star-access__login,
+.star-access__bind,
+.star-access__heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.star-access__title {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 22px;
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: left;
+  color: inherit;
+}
+
+.star-access__title svg {
+  flex: none;
+  color: #e56309;
+}
+
+.star-access__member p {
+  margin: 10px 0 20px;
+  color: #605b55;
+  line-height: 1.7;
+}
+
+.star-access__actions {
+  flex-wrap: wrap;
+}
+
+.star-access .star-access__login,
+.star-access__bind {
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.star-access .star-access__login {
+  background: #d95100;
+  color: #fff;
+}
+
+.star-access .star-access__login:hover {
+  background: #bd4500;
+}
+
+.star-access__bind {
+  background: #fff;
+  color: #5e4433;
+  border: 1px solid #e1cbb6;
+}
+
+.star-access__bind:hover {
+  border-color: #df6a21;
+  color: #ac4200;
+}
+
+.star-access .star-access__join {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  text-align: center;
+  border-left: 1px solid #f0dfce;
+  padding-left: 20px;
+  cursor: zoom-in;
+  text-decoration: none;
+  color: #3f332b;
+}
+
+.star-access__join small {
+  display: block;
+  font-size: 12px;
+  color: #806955;
+}
+
+/* 580×958 优惠券中的二维码区域为 (134, 170, 312, 312)，放大时显示完整原券。 */
+.star-access__qr {
+  flex: none;
+  width: 122px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 0 0 5px white, 0 3px 12px #9c5b2826;
+  margin: 5px;
+}
+
+.star-access__qr img {
+  display: block;
+  max-width: none;
+  width: 189%;
+  height: auto;
+  transform: translate(-23.54%, -17.99%);
+}
+
+.star-access__projects {
+  padding: 18px 28px 22px;
+  border-top: 1px solid #f5e6d7;
+}
+
+.star-access__heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.star-access__heading strong {
+  font-size: 16px;
+}
+
+.star-access__heading strong span {
+  margin-left: 3px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #727986;
+}
+
+.star-access__heading a {
+  color: #b84700;
+  text-decoration: none;
+}
+
+.star-access__heading a:hover,
+.star-access__title:hover,
+.star-access__join:hover strong {
+  color: #b84700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.star-access__projects ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.star-access__projects li {
+  min-width: 0;
+}
+
+.star-access__projects li a {
+  display: block;
+  padding: 5px 12px;
+  border-radius: 6px;
+  background: #f5f6f8;
+  color: #404859;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.star-access__projects li a:hover {
+  background: #fff0e3;
+  color: #b84700;
+}
+
+.star-access :is(a, button):focus-visible {
+  outline: 2px solid #aa4200;
+  outline-offset: 3px;
+}
+
+@media (max-width: 991px) {
+  .article-change.over-star-access {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@container (max-width: 576px) {
+  .star-access__panel {
+    grid-template-columns: 1fr;
+    padding: 22px 18px;
+    gap: 18px;
+  }
+
+  .star-access__title {
+    font-size: clamp(16px, 5.3cqw, 20px);
+    gap: 6px;
+  }
+
+  .star-access__member p {
+    margin: 8px 0 14px;
+  }
+
+  .star-access__actions {
+    gap: 8px;
+  }
+
+  .star-access .star-access__login,
+  .star-access__bind {
+    flex: 1 0 auto;
+    font-size: 14px;
+    padding: 0 10px;
+    gap: 4px;
+  }
+
+  .star-access .star-access__join {
+    flex-direction: row;
+    justify-content: center;
+    gap: 18px;
+    padding: 18px 0 0;
+    border-left: 0;
+    border-top: 1px solid #f0dfce;
+  }
+
+  .star-access__projects {
+    padding: 16px 18px 18px;
+  }
+
+  .star-access__heading strong {
+    font-size: 15px;
+  }
+
+  .star-access__projects li a {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+}
+
+@container (max-width: 300px) {
+  .star-access__panel,
+  .star-access__projects {
+    padding-inline: 12px;
+  }
+
+  .star-access__title {
+    gap: 3px;
+    font-size: 15px;
+  }
+
+  .star-access__title svg:first-child {
+    width: 18px;
+  }
+
+  .star-access__title svg:last-child {
+    display: none;
+  }
+
+  .star-access__member p {
+    font-size: 13px;
+  }
+
+  .star-access .star-access__join {
+    gap: 10px;
+  }
+
+  .star-access__join strong {
+    font-size: 13px;
+  }
+
+  .star-access__qr {
+    width: 100px;
+  }
+}

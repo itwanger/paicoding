@@ -84,7 +84,7 @@ public class ZsxqLoginController {
             if (StringUtils.isNotBlank(session)) {
                 // cookie中写入用户登录信息，用于身份识别
                 response.addCookie(SessionUtil.newCookie(LoginService.SESSION_KEY, session));
-                response.sendRedirect("/");
+                response.sendRedirect(zsxqHelper.loginDestination(login.getExtra(), "/"));
             } else {
                 response.sendError(403, "登录失败，请重试再试");
             }
@@ -108,6 +108,7 @@ public class ZsxqLoginController {
                 .setStarUserId(login.getUser_id())
         );
         // 绑定成功
-        response.sendRedirect("/user/home?userId=" + ReqInfoContext.getReqInfo().getUserId());
+        response.sendRedirect(zsxqHelper.loginDestination(login.getExtra(),
+                "/user/home?userId=" + ReqInfoContext.getReqInfo().getUserId()));
     }
 }

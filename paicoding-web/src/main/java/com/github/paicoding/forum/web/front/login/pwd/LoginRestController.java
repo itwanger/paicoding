@@ -100,8 +100,9 @@ public class LoginRestController {
      * 知识星球登录
      */
     @RequestMapping("login/zsxq")
-    public void redirectToZsxq(HttpServletResponse response) throws IOException {
-        String url = zsxqHelper.buildZsxqLoginUrl("login");
+    public void redirectToZsxq(@RequestParam(name = "returnTo", required = false) String returnTo,
+                               HttpServletResponse response) throws IOException {
+        String url = zsxqHelper.buildArticleLoginUrl(returnTo);
         response.sendRedirect(url);
     }
 }

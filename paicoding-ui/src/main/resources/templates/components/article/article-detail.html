@@ -207,46 +207,53 @@
     <button class="c-btn c-btn-hole" style="border-radius: 1.5em;" th:text="${payUsers.size()} + '人已赏'" th:if="${payUsers != null}" onclick="showPayUserInfo()">15人已赏</button>
   </div>
 
-  <div class="paywall" th:if="${other.readType == 3 && !(global.user != null && global.user.starStatus.code == 2)}">
-    <div class="needlock needlock--star">
-      <div class="star-access-card">
-        <div class="star-access-card__banner-row">
-          <a href="#" class="star-access-card__banner underline" data-target="#registerModal" data-toggle="modal">
-            以下内容需要加入二哥编程星球解锁，即刻绑定星球编号解锁🔐
+  <section class="paywall star-access" th:if="${starProjects != null}" aria-label="二哥编程星球专享内容" data-nosnippet>
+    <link rel="stylesheet" href="/css/components/star-access.css?v=2026121201"
+          th:href="${global.siteInfo.oss + '/css/components/star-access.css?v=2026121201'}" />
+    <div class="star-access__panel">
+      <div class="star-access__member">
+        <button type="button" class="star-access__title" data-toggle="modal" data-target="#loginModal"
+                th:attr="data-target=${global.isLogin ? '#registerModal' : '#loginModal'}"
+                th:title="${global.isLogin ? '绑定星球编号' : '登录技术派'}" aria-haspopup="dialog">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v4"/>
+          </svg>
+          加入二哥编程星球，解锁全文
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+        </button>
+        <p>已加入星球？授权后继续阅读本文。</p>
+        <div class="star-access__actions">
+          <a class="star-access__login" href="/login/zsxq"
+             th:href="@{/login/zsxq(returnTo=${#httpServletRequest.requestURI})}">
+            知识星球授权登录
+            <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10h14m-6-6 6 6-6 6"/>
+            </svg>
           </a>
-
-        </div>
-        
-        <div class="star-access-card__layout">
-          <div class="star-access-card__main">
-            <a href="/login/zsxq" class="c-btn c-btn-hole star-access-card__banner-action">
-              已加入星球，可直接知识星球授权登录
-            </a>
-            <div class="star-access-card__summary">
-              二哥编程星球目前包含：<br>
-              <a class="underline" href="https://javabetter.cn/zhishixingqiu/paiflow.html">企业级Agent工作流编排项目PaiFlow</a><br>
-              <a class="underline" href="https://javabetter.cn/zhishixingqiu/paiaagent.html">Vibe Coding版本的PaiAgent</a><br>
-              <a class="underline" href="https://javabetter.cn/zhishixingqiu/paizhongqing.html">派聪明RAG AI知识库Java版本+Go版本</a><br>
-              <a class="underline" href="https://javabetter.cn/zhishixingqiu/pmhub.html">微服务 PmHub</a>、<a class="underline" href="https://javabetter.cn/zhishixingqiu/technology.html" target="_blank">技术派</a>、MYDB<br>
-              求职派JobClaw（OpenClaw/Hermes架构<br>
-              PaiCLI（类似Claude Code的Agent<br>
-              派简历（代码已完成）<br>
-              等实战项目。
-            </div>
-            <div class="star-access-card__steps">
-              <p><strong>1.</strong> 微信扫右侧的优惠券加入知识星球</p>
-              <p><strong>2.</strong> 解锁星球的实战项目教程和源码：
-                <a class="underline" href="https://paicoding.com/ai-agent-projects-guide" target="_blank">项目源码+教程获取</a></p>
-            </div>
-
-          </div>
-          <div class="star-access-card__qrcode join-star">
-            <img src="https://cdn.tobebetterjavaer.com/paicoding/image-22f38916e1fc4b33b05f70493f317fd6.png" alt="二哥的星球">
-          </div>
+          <button type="button" class="star-access__bind" data-toggle="modal" data-target="#registerModal">绑定星球编号</button>
         </div>
       </div>
+      <a class="star-access__join" target="_blank" rel="noopener noreferrer"
+         th:with="coupon='https://cdn.tobebetterjavaer.com/paicoding/image-22f38916e1fc4b33b05f70493f317fd6.png'"
+         th:href="${coupon}" aria-label="放大优惠券，用微信扫码加入二哥编程星球">
+        <span class="star-access__qr"><img th:src="${coupon}" alt="微信扫码领券加入二哥编程星球" /></span>
+        <span><strong>微信扫码领券加入</strong><small>点击放大二维码</small></span>
+      </a>
     </div>
-  </div>
+    <div class="star-access__projects">
+      <div class="star-access__heading">
+        <strong>星球实战项目 <span th:if="${!starProjects.isEmpty()}" th:text="${starProjects.size()}"></span></strong>
+        <a href="/ai-agent-projects-guide" target="_blank" rel="noopener">获取源码与教程 <span aria-hidden="true">↗</span></a>
+      </div>
+      <ul th:if="${!starProjects.isEmpty()}">
+        <li th:each="project : ${starProjects}">
+          <a th:href="${project.key}" th:text="${project.value}" target="_blank" rel="noopener noreferrer"></a>
+        </li>
+      </ul>
+    </div>
+  </section>
 
   <!-- 打赏支付  -->
   <div class="modal fade"
@@ -409,6 +416,26 @@
     clipboard.on('error', function(e) {
       console.log('复制失败');
     });
+
+    const starLogin = document.querySelector('.star-access__login');
+    if (starLogin) {
+      // 同步登录弹窗入口，保留切换后的文章版本、查询参数和目录锚点。
+      const links = [starLogin, document.querySelector('#loginModal a[href="/login/zsxq"]')].filter(Boolean);
+      function updateReturnUrl() {
+        const url = '/login/zsxq?returnTo=' + encodeURIComponent(location.pathname + location.search + location.hash);
+        links.forEach(link => link.href = url);
+      }
+      updateReturnUrl();
+      links.forEach(link => link.addEventListener('click', updateReturnUrl));
+      // 小屏教程的悬浮操作会遮住二维码和项目入口，离开解锁区后恢复。
+      const floatingActions = document.querySelector('.article-change');
+      if (floatingActions && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          floatingActions.classList.toggle('over-star-access', entry.isIntersecting);
+        }).observe(starLogin.closest('.star-access'));
+      }
+      Fancybox.bind('.star-access__join', { Hash: false });
+    }
 
     // 星球文章的权限控制
     console.log("实体内容:", [[${article}]])

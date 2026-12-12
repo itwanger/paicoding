@@ -468,6 +468,10 @@
         success: function(response) {
           console.log(response);
           if(response.status.code === 0) {
+            if (document.querySelector('.star-access__login')) {
+              refreshPage();
+              return;
+            }
             // 绑定成功，显示成功提示并跳转到个人详情页面
             toastr.success("绑定成功！正在跳转到个人详情页面...");
             setTimeout(function() {
@@ -477,7 +481,8 @@
             if (navbarIsLogin) {
               toastr.warning("该星球编号已绑定其他账号，请直接使用知识星球授权绑定。");
               setTimeout(function() {
-                window.location.href = "/zsxq/bind";
+                const articleLogin = document.querySelector('.star-access__login');
+                window.location.href = articleLogin ? articleLogin.href : "/zsxq/bind";
               }, 1200);
             } else {
               pendingOpenLoginAfterRegisterClose = true;

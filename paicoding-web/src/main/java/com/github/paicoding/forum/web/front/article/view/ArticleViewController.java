@@ -23,6 +23,7 @@ import com.github.paicoding.forum.service.article.service.ArticlePayService;
 import com.github.paicoding.forum.service.article.service.ArticleReadService;
 import com.github.paicoding.forum.service.article.service.CategoryService;
 import com.github.paicoding.forum.service.article.service.ColumnService;
+import com.github.paicoding.forum.service.article.service.StarProjectService;
 import com.github.paicoding.forum.service.article.service.TagService;
 import com.github.paicoding.forum.service.comment.service.CommentReadService;
 import com.github.paicoding.forum.service.sidebar.service.SidebarService;
@@ -94,6 +95,8 @@ public class ArticleViewController extends BaseViewController {
 
     @Autowired
     private ArticlePayService articlePayService;
+    @Autowired
+    private StarProjectService starProjectService;
 
     /**
      * 文章编辑页
@@ -250,6 +253,10 @@ public class ArticleViewController extends BaseViewController {
         // 返回给前端页面时，转换为html格式
         articleDTO.setContent(StrUtil.stabilizeHtmlImages(MarkdownConverter.markdownToHtml(content)));
         vo.setArticle(articleDTO);
+        if (Objects.equals(articleDTO.getReadType(), ArticleReadTypeEnum.STAR_READ.getType())
+                && Boolean.FALSE.equals(articleDTO.getCanRead())) {
+            model.addAttribute("starProjects", starProjectService.projects());
+        }
 
         // 评论信息
         List<TopCommentDTO> comments = commentService.getArticleComments(articleId, PageParam.newPageInstance(1L, 10L));
