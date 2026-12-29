@@ -63,6 +63,7 @@ public class ConfigSettingrRestController {
      *
      * @return
      */
+    @Permission(role = UserRole.ADMIN)
     @PostMapping(path = "list")
     public ResVo<PageVo<ConfigDTO>> list(@RequestBody SearchConfigReq req) {
         PageVo<ConfigDTO> bannerDTOPageVo = configSettingService.getConfigList(req);

@@ -58,6 +58,7 @@ public class CategorySettingRestController {
     }
 
 
+    @Permission(role = UserRole.ADMIN)
     @PostMapping(path = "list")
     public ResVo<PageVo<CategoryDTO>> list(@RequestBody SearchCategoryReq req) {
         PageVo<CategoryDTO> categoryDTOPageVo = categorySettingService.getCategoryList(req);

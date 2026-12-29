@@ -54,6 +54,7 @@ public class TagSettingRestController {
         return ResVo.ok();
     }
 
+    @Permission(role = UserRole.ADMIN)
     @PostMapping(path = "list")
     public ResVo<PageVo<TagDTO>> list(@RequestBody SearchTagReq req) {
         PageVo<TagDTO> tagDTOPageVo = tagSettingService.getTagList(req);

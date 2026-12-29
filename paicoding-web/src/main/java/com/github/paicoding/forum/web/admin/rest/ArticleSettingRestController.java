@@ -139,6 +139,7 @@ public class ArticleSettingRestController {
         return ResVo.ok(articleDTO);
     }
 
+    @Permission(role = UserRole.ADMIN)
     @ApiOperation("获取文章列表")
     @PostMapping(path = "list")
     public ResVo<PageVo<ArticleAdminDTO>> list(@RequestBody SearchArticleReq req) {
@@ -154,6 +155,7 @@ public class ArticleSettingRestController {
         return ResVo.ok();
     }
 
+    @Permission(role = UserRole.ADMIN)
     @ApiOperation("文章搜索，按照文章标题关键字")
     @GetMapping(path = "query")
     public ResVo<SearchArticleVo> queryArticleList(@RequestParam(name = "key", required = false) String key) {
@@ -164,6 +166,7 @@ public class ArticleSettingRestController {
         return ResVo.ok(vo);
     }
 
+    @Permission(role = UserRole.ADMIN)
     @ApiOperation("AI生成SEO标题和描述")
     @PostMapping(path = "generate/seo")
     public ResVo<AiSeoGenerateRes> generateSeo(@RequestBody AiSeoGenerateReq req) {
@@ -171,6 +174,7 @@ public class ArticleSettingRestController {
         return ResVo.ok(response);
     }
 
+    @Permission(role = UserRole.ADMIN)
     @ApiOperation("生成文章语义URL")
     @PostMapping(path = "generate/slug")
     public ResVo<String> generateSlug(@RequestBody AiSlugGenerateReq req) {

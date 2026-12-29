@@ -36,12 +36,14 @@ public class StatisticsSettingRestController {
 
     static final Integer DEFAULT_DAY = 7;
 
+    @Permission(role = UserRole.ADMIN)
     @GetMapping(path = "queryTotal")
     public ResVo<StatisticsCountDTO> queryTotal() {
         StatisticsCountDTO statisticsCountDTO = statisticsSettingService.getStatisticsCount();
         return ResVo.ok(statisticsCountDTO);
     }
 
+    @Permission(role = UserRole.ADMIN)
     @ResponseBody
     @GetMapping(path = "pvUvDayList")
     public ResVo<List<StatisticsDayDTO>> pvUvDayList(@RequestParam(name = "day", required = false) Integer day) {
@@ -50,6 +52,7 @@ public class StatisticsSettingRestController {
         return ResVo.ok(pvDayList);
     }
 
+    @Permission(role = UserRole.ADMIN)
     @GetMapping("pvUvDayDownload2Excel")
     public void pvUvDayDownload2Excel(@RequestParam(name = "day", required = false) Integer day,
                                       HttpServletResponse response) throws IOException {

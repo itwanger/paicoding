@@ -181,6 +181,7 @@ public class ColumnSettingRestController {
         return ResVo.ok(true);
     }
 
+    @Permission(role = UserRole.ADMIN)
     @ApiOperation("获取教程列表")
     @PostMapping(path = "list")
     public ResVo<PageVo<ColumnDTO>> list(@RequestBody SearchColumnReq req) {
@@ -196,6 +197,7 @@ public class ColumnSettingRestController {
     }
 
 
+    @Permission(role = UserRole.ADMIN)
     @ApiOperation("获取教程分组列表")
     @GetMapping(path = "listGroups")
     public ResVo<List<ColumnArticleGroupDTO>> listGroups(@RequestParam("columnId") Long columnId) {
@@ -211,6 +213,7 @@ public class ColumnSettingRestController {
      *
      * @return
      */
+    @Permission(role = UserRole.ADMIN)
     @PostMapping(path = "listColumnArticle")
     public ResVo<PageVo<ColumnArticleDTO>> listColumnArticle(@RequestBody SearchColumnArticleReq req) {
         PageVo<ColumnArticleDTO> vo = columnSettingService.getColumnArticleList(req);
@@ -224,6 +227,7 @@ public class ColumnSettingRestController {
      * @param columnId
      * @return
      */
+    @Permission(role = UserRole.ADMIN)
     @GetMapping(path = "listColumnByGroup")
     public ResVo<List<ColumnArticleGroupDTO>> listColumnArticlesByGroup(@RequestParam("columnId") Long columnId) {
         List<ColumnArticleGroupDTO> list = columnSettingService.getColumnGroupAndArticles(columnId);
@@ -231,6 +235,7 @@ public class ColumnSettingRestController {
     }
 
 
+    @Permission(role = UserRole.ADMIN)
     @ApiOperation("专栏搜索")
     @GetMapping(path = "query")
     public ResVo<SearchColumnVo> query(@RequestParam(name = "key", required = false) String key) {
